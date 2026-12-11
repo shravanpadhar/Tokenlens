@@ -1,0 +1,2663 @@
+{
+ "generated": "2026-12-11",
+ "placeholder": true,
+ "dry_run": true,
+ "n_calls": 240,
+ "n_planned": 240,
+ "models": {
+  "small": "fake-small",
+  "reasoning": "fake-reasoning"
+ },
+ "conditions": [
+  {
+   "model_role": "small",
+   "mode": "direct",
+   "model": "fake-small",
+   "n": 60,
+   "correct": 28,
+   "accuracy": 0.4667,
+   "ci_low": 0.3463,
+   "ci_high": 0.5911,
+   "mae": 0.533,
+   "unparsed": 0
+  },
+  {
+   "model_role": "small",
+   "mode": "spelled",
+   "model": "fake-small",
+   "n": 60,
+   "correct": 53,
+   "accuracy": 0.8833,
+   "ci_low": 0.7782,
+   "ci_high": 0.9423,
+   "mae": 0.117,
+   "unparsed": 0
+  },
+  {
+   "model_role": "reasoning",
+   "mode": "direct",
+   "model": "fake-reasoning",
+   "n": 60,
+   "correct": 42,
+   "accuracy": 0.7,
+   "ci_low": 0.5749,
+   "ci_high": 0.801,
+   "mae": 0.3,
+   "unparsed": 0
+  },
+  {
+   "model_role": "reasoning",
+   "mode": "spelled",
+   "model": "fake-reasoning",
+   "n": 60,
+   "correct": 60,
+   "accuracy": 1.0,
+   "ci_low": 0.9398,
+   "ci_high": 1.0,
+   "mae": 0.0,
+   "unparsed": 0
+  }
+ ],
+ "by_split": [
+  {
+   "tokenizer": "ours-3128",
+   "spans": true,
+   "model_role": "small",
+   "mode": "direct",
+   "n": 32,
+   "correct": 9,
+   "accuracy": 0.2812,
+   "ci_low": 0.1556,
+   "ci_high": 0.4537,
+   "mae": 0.719,
+   "unparsed": 0
+  },
+  {
+   "tokenizer": "ours-3128",
+   "spans": false,
+   "model_role": "small",
+   "mode": "direct",
+   "n": 28,
+   "correct": 19,
+   "accuracy": 0.6786,
+   "ci_low": 0.4934,
+   "ci_high": 0.8207,
+   "mae": 0.321,
+   "unparsed": 0
+  },
+  {
+   "tokenizer": "ours-3128",
+   "spans": true,
+   "model_role": "small",
+   "mode": "spelled",
+   "n": 32,
+   "correct": 25,
+   "accuracy": 0.7812,
+   "ci_low": 0.6125,
+   "ci_high": 0.8898,
+   "mae": 0.219,
+   "unparsed": 0
+  },
+  {
+   "tokenizer": "ours-3128",
+   "spans": false,
+   "model_role": "small",
+   "mode": "spelled",
+   "n": 28,
+   "correct": 28,
+   "accuracy": 1.0,
+   "ci_low": 0.8794,
+   "ci_high": 1.0,
+   "mae": 0.0,
+   "unparsed": 0
+  },
+  {
+   "tokenizer": "ours-3128",
+   "spans": true,
+   "model_role": "reasoning",
+   "mode": "direct",
+   "n": 32,
+   "correct": 22,
+   "accuracy": 0.6875,
+   "ci_low": 0.5143,
+   "ci_high": 0.8205,
+   "mae": 0.312,
+   "unparsed": 0
+  },
+  {
+   "tokenizer": "ours-3128",
+   "spans": false,
+   "model_role": "reasoning",
+   "mode": "direct",
+   "n": 28,
+   "correct": 20,
+   "accuracy": 0.7143,
+   "ci_low": 0.5294,
+   "ci_high": 0.8475,
+   "mae": 0.286,
+   "unparsed": 0
+  },
+  {
+   "tokenizer": "ours-3128",
+   "spans": true,
+   "model_role": "reasoning",
+   "mode": "spelled",
+   "n": 32,
+   "correct": 32,
+   "accuracy": 1.0,
+   "ci_low": 0.8928,
+   "ci_high": 1.0,
+   "mae": 0.0,
+   "unparsed": 0
+  },
+  {
+   "tokenizer": "ours-3128",
+   "spans": false,
+   "model_role": "reasoning",
+   "mode": "spelled",
+   "n": 28,
+   "correct": 28,
+   "accuracy": 1.0,
+   "ci_low": 0.8794,
+   "ci_high": 1.0,
+   "mae": 0.0,
+   "unparsed": 0
+  }
+ ],
+ "worst_words": [
+  {
+   "word": "mississippi",
+   "letter": "s",
+   "truth": 4,
+   "wrong_in": [
+    "small/direct",
+    "small/spelled",
+    "reasoning/direct"
+   ]
+  },
+  {
+   "word": "millennium",
+   "letter": "n",
+   "truth": 2,
+   "wrong_in": [
+    "small/direct",
+    "small/spelled",
+    "reasoning/direct"
+   ]
+  },
+  {
+   "word": "bookkeeper",
+   "letter": "e",
+   "truth": 3,
+   "wrong_in": [
+    "small/direct",
+    "small/spelled"
+   ]
+  },
+  {
+   "word": "occurrence",
+   "letter": "c",
+   "truth": 3,
+   "wrong_in": [
+    "small/direct",
+    "reasoning/direct"
+   ]
+  },
+  {
+   "word": "possession",
+   "letter": "s",
+   "truth": 4,
+   "wrong_in": [
+    "small/direct",
+    "small/spelled"
+   ]
+  },
+  {
+   "word": "coffee",
+   "letter": "e",
+   "truth": 2,
+   "wrong_in": [
+    "small/direct",
+    "reasoning/direct"
+   ]
+  },
+  {
+   "word": "referrer",
+   "letter": "r",
+   "truth": 4,
+   "wrong_in": [
+    "small/direct",
+    "small/spelled"
+   ]
+  },
+  {
+   "word": "cheese",
+   "letter": "e",
+   "truth": 3,
+   "wrong_in": [
+    "small/direct",
+    "reasoning/direct"
+   ]
+  },
+  {
+   "word": "giraffe",
+   "letter": "f",
+   "truth": 2,
+   "wrong_in": [
+    "small/direct",
+    "reasoning/direct"
+   ]
+  },
+  {
+   "word": "onomatopoeia",
+   "letter": "o",
+   "truth": 4,
+   "wrong_in": [
+    "small/direct",
+    "reasoning/direct"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "word": "strawberry",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "strawberry",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "strawberry",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "strawberry",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "mississippi",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 5,
+   "correct": false
+  },
+  {
+   "word": "mississippi",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "mississippi",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "mississippi",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "bookkeeper",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "bookkeeper",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "bookkeeper",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "bookkeeper",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "banana",
+   "letter": "a",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "banana",
+   "letter": "a",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "banana",
+   "letter": "a",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "banana",
+   "letter": "a",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "raspberry",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "raspberry",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "raspberry",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "raspberry",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "occurrence",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 4,
+   "correct": false
+  },
+  {
+   "word": "occurrence",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "occurrence",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "occurrence",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "committee",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "committee",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "committee",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "committee",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "assessment",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "assessment",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "assessment",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "assessment",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "accommodate",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "accommodate",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "accommodate",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "accommodate",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "embarrassment",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "embarrassment",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "embarrassment",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "embarrassment",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "possession",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 5,
+   "correct": false
+  },
+  {
+   "word": "possession",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "possession",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "possession",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "millennium",
+   "letter": "n",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "millennium",
+   "letter": "n",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "millennium",
+   "letter": "n",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "millennium",
+   "letter": "n",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "necessary",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "necessary",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "necessary",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "necessary",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "address",
+   "letter": "d",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "address",
+   "letter": "d",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "address",
+   "letter": "d",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "address",
+   "letter": "d",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "coffee",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "coffee",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "coffee",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "coffee",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "balloon",
+   "letter": "l",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "balloon",
+   "letter": "l",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "balloon",
+   "letter": "l",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "balloon",
+   "letter": "l",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "parallel",
+   "letter": "l",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "parallel",
+   "letter": "l",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "parallel",
+   "letter": "l",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "parallel",
+   "letter": "l",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "tomorrow",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "tomorrow",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "tomorrow",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "tomorrow",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "referrer",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 5,
+   "correct": false
+  },
+  {
+   "word": "referrer",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "referrer",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "referrer",
+   "letter": "r",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "success",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "success",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "success",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "success",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "cheese",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "cheese",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "cheese",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "cheese",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "giraffe",
+   "letter": "f",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "giraffe",
+   "letter": "f",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "giraffe",
+   "letter": "f",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "giraffe",
+   "letter": "f",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "pepper",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "pepper",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "pepper",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "pepper",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "hippopotamus",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "hippopotamus",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "hippopotamus",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "hippopotamus",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "onomatopoeia",
+   "letter": "o",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "onomatopoeia",
+   "letter": "o",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "onomatopoeia",
+   "letter": "o",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "onomatopoeia",
+   "letter": "o",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "abracadabra",
+   "letter": "a",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 5,
+   "llm_answer": 6,
+   "correct": false
+  },
+  {
+   "word": "abracadabra",
+   "letter": "a",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 5,
+   "llm_answer": 5,
+   "correct": true
+  },
+  {
+   "word": "abracadabra",
+   "letter": "a",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 5,
+   "llm_answer": 5,
+   "correct": true
+  },
+  {
+   "word": "abracadabra",
+   "letter": "a",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 5,
+   "llm_answer": 5,
+   "correct": true
+  },
+  {
+   "word": "peppermint",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 4,
+   "correct": false
+  },
+  {
+   "word": "peppermint",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "peppermint",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "peppermint",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "sleeveless",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "sleeveless",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "sleeveless",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "sleeveless",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "successful",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 4,
+   "correct": false
+  },
+  {
+   "word": "successful",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "successful",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "successful",
+   "letter": "s",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "cucumber",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "cucumber",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "cucumber",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "cucumber",
+   "letter": "c",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "tattoo",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "tattoo",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "tattoo",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "tattoo",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "letter",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "letter",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "letter",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "letter",
+   "letter": "t",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "apple",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "apple",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "apple",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "apple",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "mammal",
+   "letter": "m",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "mammal",
+   "letter": "m",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "mammal",
+   "letter": "m",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "mammal",
+   "letter": "m",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "bubble",
+   "letter": "b",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "bubble",
+   "letter": "b",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "bubble",
+   "letter": "b",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 4,
+   "correct": false
+  },
+  {
+   "word": "bubble",
+   "letter": "b",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "puppy",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 4,
+   "correct": false
+  },
+  {
+   "word": "puppy",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "puppy",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "puppy",
+   "letter": "p",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "kayak",
+   "letter": "k",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "kayak",
+   "letter": "k",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "kayak",
+   "letter": "k",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "kayak",
+   "letter": "k",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "engineer",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "engineer",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 3,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "engineer",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "engineer",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 3,
+   "llm_answer": 3,
+   "correct": true
+  },
+  {
+   "word": "independence",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 5,
+   "correct": false
+  },
+  {
+   "word": "independence",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "independence",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "independence",
+   "letter": "e",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 4,
+   "llm_answer": 4,
+   "correct": true
+  },
+  {
+   "word": "programming",
+   "letter": "m",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "programming",
+   "letter": "m",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "programming",
+   "letter": "m",
+   "group": "tricky",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "programming",
+   "letter": "m",
+   "group": "tricky",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "table",
+   "letter": "b",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "table",
+   "letter": "b",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "table",
+   "letter": "b",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "table",
+   "letter": "b",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "garden",
+   "letter": "g",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "garden",
+   "letter": "g",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "garden",
+   "letter": "g",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "garden",
+   "letter": "g",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "window",
+   "letter": "w",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 1,
+   "correct": false
+  },
+  {
+   "word": "window",
+   "letter": "w",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "window",
+   "letter": "w",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 3,
+   "correct": false
+  },
+  {
+   "word": "window",
+   "letter": "w",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 2,
+   "llm_answer": 2,
+   "correct": true
+  },
+  {
+   "word": "planet",
+   "letter": "l",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "planet",
+   "letter": "l",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "planet",
+   "letter": "l",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "planet",
+   "letter": "l",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "orange",
+   "letter": "o",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "orange",
+   "letter": "o",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "orange",
+   "letter": "o",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "orange",
+   "letter": "o",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "silver",
+   "letter": "v",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 0,
+   "correct": false
+  },
+  {
+   "word": "silver",
+   "letter": "v",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "silver",
+   "letter": "v",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "silver",
+   "letter": "v",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "monkey",
+   "letter": "k",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "monkey",
+   "letter": "k",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "monkey",
+   "letter": "k",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "monkey",
+   "letter": "k",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "jacket",
+   "letter": "j",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "jacket",
+   "letter": "j",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "jacket",
+   "letter": "j",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "jacket",
+   "letter": "j",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "market",
+   "letter": "m",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 0,
+   "correct": false
+  },
+  {
+   "word": "market",
+   "letter": "m",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "market",
+   "letter": "m",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "market",
+   "letter": "m",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "flower",
+   "letter": "f",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "flower",
+   "letter": "f",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "flower",
+   "letter": "f",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "flower",
+   "letter": "f",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "castle",
+   "letter": "c",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "castle",
+   "letter": "c",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "castle",
+   "letter": "c",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "castle",
+   "letter": "c",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "bridge",
+   "letter": "d",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "bridge",
+   "letter": "d",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "bridge",
+   "letter": "d",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "bridge",
+   "letter": "d",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "pencil",
+   "letter": "p",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "pencil",
+   "letter": "p",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "pencil",
+   "letter": "p",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 0,
+   "correct": false
+  },
+  {
+   "word": "pencil",
+   "letter": "p",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "rocket",
+   "letter": "r",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "rocket",
+   "letter": "r",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "rocket",
+   "letter": "r",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "rocket",
+   "letter": "r",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "guitar",
+   "letter": "g",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 0,
+   "correct": false
+  },
+  {
+   "word": "guitar",
+   "letter": "g",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "guitar",
+   "letter": "g",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "guitar",
+   "letter": "g",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "desert",
+   "letter": "s",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "desert",
+   "letter": "s",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "desert",
+   "letter": "s",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "desert",
+   "letter": "s",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "camera",
+   "letter": "c",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "camera",
+   "letter": "c",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "camera",
+   "letter": "c",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "camera",
+   "letter": "c",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "forest",
+   "letter": "f",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "forest",
+   "letter": "f",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "forest",
+   "letter": "f",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "forest",
+   "letter": "f",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "island",
+   "letter": "i",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "island",
+   "letter": "i",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "island",
+   "letter": "i",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 2,
+   "correct": false
+  },
+  {
+   "word": "island",
+   "letter": "i",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "yellow",
+   "letter": "w",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "yellow",
+   "letter": "w",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "small",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "yellow",
+   "letter": "w",
+   "group": "control",
+   "mode": "direct",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  },
+  {
+   "word": "yellow",
+   "letter": "w",
+   "group": "control",
+   "mode": "spelled",
+   "model_role": "reasoning",
+   "truth": 1,
+   "llm_answer": 1,
+   "correct": true
+  }
+ ]
+}

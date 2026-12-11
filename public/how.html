@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How BPE works: a merge-by-merge stepper | TokenLens</title>
+<meta name="description" content="Byte-pair encoding in three steps, with a stepper that trains on your text and plays back every merge.">
+<meta property="og:title" content="How BPE works: a merge-by-merge stepper | TokenLens">
+<meta property="og:description" content="Byte-pair encoding in three steps, with a stepper that trains on your text and plays back every merge.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24">TokenLens</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="/">Playground</a></li>
+      <li><a href="/lab.html">Strawberry Lab</a></li>
+      <li><a href="/how.html" aria-current="page">How it works</a></li>
+      <li><a href="/findings.html">Findings</a></li>
+      <li><a href="https://github.com/shravanpadhar/bpe-from-scratch" rel="noopener">GitHub &#8599;</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <h1>How byte-pair encoding works</h1>
+    <p>BPE starts from raw bytes and keeps gluing the most common neighbouring pair into a new token. After a few thousand merges, common words are single tokens and rare words are a few pieces.</p>
+  </section>
+  <ol class="steps-3">
+    <li class="card"><h3>1. Start from bytes</h3><p class="small">Text becomes UTF-8 bytes: 256 possible values, so any language or emoji works and nothing is ever "unknown". "a" is 1 byte; "न" is 3.</p></li>
+    <li class="card"><h3>2. Count pairs</h3><p class="small">Split text into chunks (words, numbers, punctuation) and count every adjacent pair inside each chunk, weighted by how often the chunk appears.</p></li>
+    <li class="card"><h3>3. Merge the winner</h3><p class="small">The most frequent pair becomes a new token (256, 257, ...). Ties go to the smallest pair, so results are deterministic. Repeat.</p></li>
+  </ol>
+  <section class="card stack" style="margin-top:16px" aria-labelledby="stepper-h">
+    <h2 id="stepper-h">Merge Stepper</h2>
+    <div class="grid-2">
+      <div class="stack">
+        <div>
+          <label for="toy-text">Training text (up to 2,000 characters)</label>
+          <textarea id="toy-text" maxlength="2000" aria-describedby="toy-err">low lower lowest newer wider</textarea>
+          <div class="field-error" id="toy-err" aria-live="polite"></div>
+        </div>
+        <div class="row">
+          <div style="width:140px"><label for="toy-merges">Merges (1-30)</label>
+            <input type="number" id="toy-merges" min="1" max="30" value="10"></div>
+          <span class="spacer"></span>
+          <button class="btn primary" type="button" id="train">Train</button>
+        </div>
+      </div>
+      <div class="stack stepper-region" id="stepper" tabindex="0" aria-label="Merge playback. Use the left and right arrow keys to step.">
+        <div class="row">
+          <button class="btn" type="button" id="play" disabled>Play</button>
+          <button class="btn" type="button" id="prev" disabled aria-label="Previous step">&larr; Step</button>
+          <button class="btn" type="button" id="next" disabled aria-label="Next step">Step &rarr;</button>
+          <button class="btn" type="button" id="reset" disabled>Reset</button>
+        </div>
+        <p class="progress" id="progress" aria-live="polite">Press Train to start.</p>
+        <p class="step-title" id="step-title" aria-live="polite"></p>
+        <div class="tokens" id="seq" aria-label="Token sequence after this step"></div>
+        <p class="small muted" id="seq-note"></p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Most frequent pairs before this step's merge</caption>
+        <thead><tr><th>Top pairs before this merge</th><th class="num">Count</th></tr></thead>
+        <tbody id="pairs"><tr><td colspan="2" class="muted">Top pairs appear here.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card stack" style="margin-top:16px" aria-labelledby="code-h">
+    <h2 id="code-h">The core loop</h2>
+    <p class="small muted">From <a href="https://github.com/shravanpadhar/bpe-from-scratch/blob/main/bpe/trainer_naive.py">bpe/trainer_naive.py</a>. The optimized trainer gives identical merges, but only updates the chunks that contain the merged pair and keeps a heap of pair counts.</p>
+<pre class="code"><code>for step in range(num_merges):
+    pairs = count_pairs(chunks)                      # weighted by chunk frequency
+    if not pairs:
+        break
+    best = min(pairs, key=lambda p: (-pairs[p], p))  # top count, then smallest pair
+    if pairs[best] &lt; 2:
+        break
+    new_id = 256 + step
+    chunks = {tuple(merge(list(seq), best, new_id)): freq
+              for seq, freq in chunks.items()}
+    merges.append(best)</code></pre>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>Built by Shravan Padhar</span>
+    <span>No libraries: pure Python tokenizer</span>
+    <a href="https://github.com/shravanpadhar/bpe-from-scratch" rel="noopener">Source on GitHub</a>
+    <a href="/findings.html">Findings</a>
+  </div>
+</footer>
+<script type="module" src="/js/stepper.js"></script>
+</body>
+</html>

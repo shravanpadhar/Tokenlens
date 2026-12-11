@@ -1,0 +1,365 @@
+{
+ "description": "60 words for the letter-counting experiment: 40 with repeated/tricky letters, 20 controls. count = word.count(letter).",
+ "words": [
+  {
+   "word": "strawberry",
+   "letter": "r",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "mississippi",
+   "letter": "s",
+   "group": "tricky",
+   "count": 4
+  },
+  {
+   "word": "bookkeeper",
+   "letter": "e",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "banana",
+   "letter": "a",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "raspberry",
+   "letter": "r",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "occurrence",
+   "letter": "c",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "committee",
+   "letter": "t",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "assessment",
+   "letter": "s",
+   "group": "tricky",
+   "count": 4
+  },
+  {
+   "word": "accommodate",
+   "letter": "c",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "embarrassment",
+   "letter": "s",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "possession",
+   "letter": "s",
+   "group": "tricky",
+   "count": 4
+  },
+  {
+   "word": "millennium",
+   "letter": "n",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "necessary",
+   "letter": "s",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "address",
+   "letter": "d",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "coffee",
+   "letter": "e",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "balloon",
+   "letter": "l",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "parallel",
+   "letter": "l",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "tomorrow",
+   "letter": "r",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "referrer",
+   "letter": "r",
+   "group": "tricky",
+   "count": 4
+  },
+  {
+   "word": "success",
+   "letter": "s",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "cheese",
+   "letter": "e",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "giraffe",
+   "letter": "f",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "pepper",
+   "letter": "p",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "hippopotamus",
+   "letter": "p",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "onomatopoeia",
+   "letter": "o",
+   "group": "tricky",
+   "count": 4
+  },
+  {
+   "word": "abracadabra",
+   "letter": "a",
+   "group": "tricky",
+   "count": 5
+  },
+  {
+   "word": "peppermint",
+   "letter": "p",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "sleeveless",
+   "letter": "e",
+   "group": "tricky",
+   "count": 4
+  },
+  {
+   "word": "successful",
+   "letter": "s",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "cucumber",
+   "letter": "c",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "tattoo",
+   "letter": "t",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "letter",
+   "letter": "t",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "apple",
+   "letter": "p",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "mammal",
+   "letter": "m",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "bubble",
+   "letter": "b",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "puppy",
+   "letter": "p",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "kayak",
+   "letter": "k",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "engineer",
+   "letter": "e",
+   "group": "tricky",
+   "count": 3
+  },
+  {
+   "word": "independence",
+   "letter": "e",
+   "group": "tricky",
+   "count": 4
+  },
+  {
+   "word": "programming",
+   "letter": "m",
+   "group": "tricky",
+   "count": 2
+  },
+  {
+   "word": "table",
+   "letter": "b",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "garden",
+   "letter": "g",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "window",
+   "letter": "w",
+   "group": "control",
+   "count": 2
+  },
+  {
+   "word": "planet",
+   "letter": "l",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "orange",
+   "letter": "o",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "silver",
+   "letter": "v",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "monkey",
+   "letter": "k",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "jacket",
+   "letter": "j",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "market",
+   "letter": "m",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "flower",
+   "letter": "f",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "castle",
+   "letter": "c",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "bridge",
+   "letter": "d",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "pencil",
+   "letter": "p",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "rocket",
+   "letter": "r",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "guitar",
+   "letter": "g",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "desert",
+   "letter": "s",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "camera",
+   "letter": "c",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "forest",
+   "letter": "f",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "island",
+   "letter": "i",
+   "group": "control",
+   "count": 1
+  },
+  {
+   "word": "yellow",
+   "letter": "w",
+   "group": "control",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strawberry Lab: why LLMs miscount letters | TokenLens</title>
+<meta name="description" content="Pick a word and a letter, see how the tokenizer hides the letters, and ask a real LLM to count them.">
+<meta property="og:title" content="Strawberry Lab: why LLMs miscount letters | TokenLens">
+<meta property="og:description" content="Pick a word and a letter, see how the tokenizer hides the letters, and ask a real LLM to count them.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24">TokenLens</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="/">Playground</a></li>
+      <li><a href="/lab.html" aria-current="page">Strawberry Lab</a></li>
+      <li><a href="/how.html">How it works</a></li>
+      <li><a href="/findings.html">Findings</a></li>
+      <li><a href="https://github.com/shravanpadhar/bpe-from-scratch" rel="noopener">GitHub &#8599;</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <h1>Strawberry Lab</h1>
+    <p>A model reads tokens, not letters. Pick a word and a letter, see how the tokenizer splits the word, then ask a real LLM to count. Compare the plain word with the word spelled out letter by letter.</p>
+  </section>
+  <div class="grid-2">
+    <form class="card stack" id="form" novalidate aria-labelledby="q-h">
+      <h2 id="q-h">Question</h2>
+      <div class="inputs-2">
+        <div>
+          <label for="word">Word</label>
+          <input type="text" id="word" value="strawberry" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="word-err">
+          <div class="field-error" id="word-err" aria-live="polite"></div>
+        </div>
+        <div>
+          <label for="letter">Letter</label>
+          <input type="text" id="letter" value="r" maxlength="1" autocomplete="off" spellcheck="false" aria-describedby="letter-err">
+          <div class="field-error" id="letter-err" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="row chips-examples" role="group" aria-label="Preset words">
+        <button class="btn small" type="button" data-word="strawberry" data-letter="r">strawberry / r</button>
+        <button class="btn small" type="button" data-word="mississippi" data-letter="s">mississippi / s</button>
+        <button class="btn small" type="button" data-word="bookkeeper" data-letter="e">bookkeeper / e</button>
+        <button class="btn small" type="button" data-word="banana" data-letter="a">banana / a</button>
+      </div>
+      <div>
+        <span class="label" id="mode-label">How the word is sent</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="mode-label" id="mode">
+          <button type="button" role="radio" data-value="direct" aria-checked="true">Direct</button>
+          <button type="button" role="radio" data-value="spelled" aria-checked="false">Spelled out</button>
+        </div>
+      </div>
+      <div>
+        <span class="label" id="model-label">Model</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="model-label" id="model">
+          <button type="button" role="radio" data-value="small" aria-checked="true">Small</button>
+          <button type="button" role="radio" data-value="reasoning" aria-checked="false">Reasoning</button>
+        </div>
+      </div>
+      <div class="stack">
+        <button class="btn primary" type="submit" id="ask">Ask the LLM</button>
+        <p class="small muted mono" id="prompt-preview"></p>
+      </div>
+    </form>
+    <section class="card stack" aria-labelledby="split-h">
+      <h2 id="split-h">What the model sees</h2>
+      <p class="small muted" id="split-caption">Tokens from our tokenizer. The target letter is highlighted inside them.</p>
+      <div class="tokens" id="split" aria-label="Token split of the word"></div>
+      <div class="answers" id="answers" aria-live="polite" aria-busy="false">
+        <div class="answer" id="truth-card">
+          <div class="small muted">True count</div>
+          <div class="big" id="truth">3</div>
+          <div class="small muted mono">word.count(letter)</div>
+        </div>
+        <div class="answer" id="llm-card">
+          <div class="small muted">LLM answer</div>
+          <div class="big" id="llm">?</div>
+          <div class="verdict" id="verdict">Press "Ask the LLM"</div>
+          <div class="raw" id="raw"></div>
+        </div>
+      </div>
+      <div class="error-msg" id="error" role="alert" hidden><span id="error-text"></span></div>
+      <p class="notice" id="degraded" hidden></p>
+      <div>
+        <h3>What happened?</h3>
+        <p id="explain" aria-live="polite"></p>
+        <p class="small"><a href="/findings.html#letters">See the full 240-call experiment in Findings &rarr;</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>Built by Shravan Padhar</span>
+    <span>No libraries: pure Python tokenizer</span>
+    <a href="https://github.com/shravanpadhar/bpe-from-scratch" rel="noopener">Source on GitHub</a>
+    <a href="/findings.html">Findings</a>
+  </div>
+</footer>
+<script type="module" src="/js/lab.js"></script>
+</body>
+</html>

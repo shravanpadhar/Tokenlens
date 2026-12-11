@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenLens: a BPE tokenizer built from scratch</title>
+<meta name="description" content="A byte-level BPE tokenizer built from scratch in pure Python. Type text and watch it split into tokens; see why LLMs miscount the r's in strawberry.">
+<meta property="og:title" content="TokenLens: a BPE tokenizer built from scratch">
+<meta property="og:description" content="A byte-level BPE tokenizer built from scratch in pure Python. Type text and watch it split into tokens; see why LLMs miscount the r's in strawberry.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24">TokenLens</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="/" aria-current="page">Playground</a></li>
+      <li><a href="/lab.html">Strawberry Lab</a></li>
+      <li><a href="/how.html">How it works</a></li>
+      <li><a href="/findings.html">Findings</a></li>
+      <li><a href="https://github.com/shravanpadhar/bpe-from-scratch" rel="noopener">GitHub &#8599;</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <h1>Watch text turn into tokens</h1>
+    <p>Language models never see letters. A byte-pair-encoding tokenizer, written here from scratch in plain Python, cuts your text into tokens first. Type below and switch the vocabulary size to see the split change.</p>
+  </section>
+  <p class="notice" id="placeholder-note" hidden>Preview tokenizer: trained on a small local sample. The full tokenizer (8,192 tokens, ~10 MB corpus) appears after the Kaggle training run.</p>
+  <div class="grid-2">
+    <section class="card stack" aria-labelledby="input-h">
+      <h2 id="input-h">Your text</h2>
+      <div>
+        <label for="text">Text to tokenize</label>
+        <textarea id="text" maxlength="5000" placeholder="Type or paste anything: English, Hindi, code, emoji..." aria-describedby="counter limit-msg"></textarea>
+        <div class="row"><span class="counter" id="counter">0 / 5,000</span><span class="field-error" id="limit-msg" aria-live="polite"></span></div>
+      </div>
+      <div>
+        <span class="label" id="ex-label">Examples</span>
+        <div class="row chips-examples" role="group" aria-labelledby="ex-label">
+          <button class="btn small" type="button" data-example="strawberry">strawberry</button>
+          <button class="btn small" type="button" data-example="नमस्ते दुनिया">नमस्ते दुनिया</button>
+          <button class="btn small" type="button" data-example="def hello(): return 42">def hello(): return 42</button>
+          <button class="btn small" type="button" data-example="🙂 emojis are bytes too">🙂 emojis are bytes too</button>
+        </div>
+      </div>
+      <div>
+        <span class="label" id="vocab-label">Vocabulary size</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="vocab-label" id="vocab">
+          <button type="button" role="radio" data-value="512" aria-checked="false">512</button>
+          <button type="button" role="radio" data-value="1024" aria-checked="false">1K</button>
+          <button type="button" role="radio" data-value="2048" aria-checked="false">2K</button>
+          <button type="button" role="radio" data-value="4096" aria-checked="true">4K</button>
+          <button type="button" role="radio" data-value="8192" aria-checked="false">8K</button>
+        </div>
+        <p class="small muted" id="vocab-help">Smaller vocabularies know fewer merges, so words split into more pieces.</p>
+      </div>
+    </section>
+    <section class="card stack" aria-labelledby="out-h">
+      <div class="row"><h2 id="out-h">Tokens</h2><span class="spacer"></span>
+        <label class="switch"><input type="checkbox" id="show-ids"> Show IDs</label></div>
+      <div class="stats" id="stats" aria-live="polite">
+        <div class="stat"><span class="v" id="s-tokens">0</span><span class="k">tokens</span></div>
+        <div class="stat"><span class="v" id="s-bytes">0</span><span class="k">bytes</span></div>
+        <div class="stat"><span class="v" id="s-chars">0</span><span class="k">characters</span></div>
+        <div class="stat"><span class="v" id="s-bpt">0</span><span class="k">bytes / token <span class="spinner" id="spinner" hidden></span></span></div>
+      </div>
+      <div class="error-msg" id="error" role="alert" hidden><span id="error-text"></span><button class="btn small" type="button" id="retry">Retry</button></div>
+      <div class="tokens" id="tokens" aria-label="Tokens" aria-live="polite"></div>
+      <p class="small muted">Hover or focus a token for its ID and bytes. <span class="mono">&middot;</span> is a space, <span class="mono">&#8629;</span> a newline; dashed tokens are part of a multi-byte character.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>Built by Shravan Padhar</span>
+    <span>No libraries: pure Python tokenizer</span>
+    <a href="https://github.com/shravanpadhar/bpe-from-scratch" rel="noopener">Source on GitHub</a>
+    <a href="/findings.html">Findings</a>
+  </div>
+</footer>
+<script type="module" src="/js/playground.js"></script>
+</body>
+</html>

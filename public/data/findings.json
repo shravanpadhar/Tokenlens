@@ -1,0 +1,717 @@
+{
+ "generated": "2026-12-11",
+ "placeholder": true,
+ "corpus": {
+  "en_bytes": 30000,
+  "hi_bytes": 4926,
+  "code_bytes": 43452,
+  "sources": [
+   "data/sample_en.txt",
+   "data/sample_hi.txt",
+   "Python stdlib .py files (C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python310\\Lib)"
+  ]
+ },
+ "training": {
+  "naive_seconds": 0.559,
+  "optimized_seconds": 0.068,
+  "speedup": 8.2,
+  "bench_merges": 100,
+  "bench_bytes": 20000,
+  "full_train_seconds": 0.2,
+  "vocab_size": 556,
+  "unique_chunks": 2166
+ },
+ "compression": [
+  {
+   "tokenizer": "ours-512",
+   "en": 1.9869,
+   "hi": 1.9294,
+   "code": 2.2963
+  }
+ ],
+ "token_tax": [
+  {
+   "tokenizer": "ours-512",
+   "en_tpw": 2.9027,
+   "hi_tpw": 5.6667,
+   "code_tpw": 4.0235
+  }
+ ],
+ "roundtrip_exact": true,
+ "roundtrip": {
+  "en": true,
+  "hi": true,
+  "code": true,
+  "edge_cases": true
+ },
+ "encode_kb_per_s": 918.4,
+ "encode_kb_per_s_cold": 439.7,
+ "strawberry_splits": [
+  {
+   "word": "strawberry",
+   "letter": "r",
+   "ours_512": [
+    "st",
+    "ra",
+    "w",
+    "b",
+    "er",
+    "ry"
+   ]
+  },
+  {
+   "word": "mississippi",
+   "letter": "s",
+   "ours_512": [
+    "m",
+    "is",
+    "s",
+    "is",
+    "s",
+    "i",
+    "pp",
+    "i"
+   ]
+  },
+  {
+   "word": "bookkeeper",
+   "letter": "e",
+   "ours_512": [
+    "b",
+    "o",
+    "ok",
+    "ke",
+    "e",
+    "p",
+    "er"
+   ]
+  },
+  {
+   "word": "banana",
+   "letter": "a",
+   "ours_512": [
+    "b",
+    "an",
+    "an",
+    "a"
+   ]
+  },
+  {
+   "word": "raspberry",
+   "letter": "r",
+   "ours_512": [
+    "r",
+    "as",
+    "p",
+    "b",
+    "er",
+    "ry"
+   ]
+  },
+  {
+   "word": "occurrence",
+   "letter": "c",
+   "ours_512": [
+    "o",
+    "c",
+    "c",
+    "ur",
+    "re",
+    "n",
+    "ce"
+   ]
+  },
+  {
+   "word": "committee",
+   "letter": "t",
+   "ours_512": [
+    "c",
+    "om",
+    "m",
+    "it",
+    "t",
+    "e",
+    "e"
+   ]
+  },
+  {
+   "word": "assessment",
+   "letter": "s",
+   "ours_512": [
+    "as",
+    "se",
+    "s",
+    "s",
+    "ment"
+   ]
+  },
+  {
+   "word": "accommodate",
+   "letter": "c",
+   "ours_512": [
+    "a",
+    "c",
+    "c",
+    "om",
+    "m",
+    "o",
+    "d",
+    "at",
+    "e"
+   ]
+  },
+  {
+   "word": "embarrassment",
+   "letter": "s",
+   "ours_512": [
+    "em",
+    "b",
+    "ar",
+    "r",
+    "ass",
+    "ment"
+   ]
+  },
+  {
+   "word": "possession",
+   "letter": "s",
+   "ours_512": [
+    "p",
+    "o",
+    "s",
+    "se",
+    "s",
+    "s",
+    "ion"
+   ]
+  },
+  {
+   "word": "millennium",
+   "letter": "n",
+   "ours_512": [
+    "m",
+    "i",
+    "ll",
+    "en",
+    "n",
+    "i",
+    "u",
+    "m"
+   ]
+  },
+  {
+   "word": "necessary",
+   "letter": "s",
+   "ours_512": [
+    "n",
+    "e",
+    "ces",
+    "s",
+    "ar",
+    "y"
+   ]
+  },
+  {
+   "word": "address",
+   "letter": "d",
+   "ours_512": [
+    "a",
+    "d",
+    "d",
+    "re",
+    "s",
+    "s"
+   ]
+  },
+  {
+   "word": "coffee",
+   "letter": "e",
+   "ours_512": [
+    "c",
+    "o",
+    "f",
+    "f",
+    "e",
+    "e"
+   ]
+  },
+  {
+   "word": "balloon",
+   "letter": "l",
+   "ours_512": [
+    "b",
+    "all",
+    "o",
+    "on"
+   ]
+  },
+  {
+   "word": "parallel",
+   "letter": "l",
+   "ours_512": [
+    "p",
+    "ar",
+    "al",
+    "le",
+    "l"
+   ]
+  },
+  {
+   "word": "tomorrow",
+   "letter": "r",
+   "ours_512": [
+    "t",
+    "om",
+    "or",
+    "r",
+    "ow"
+   ]
+  },
+  {
+   "word": "referrer",
+   "letter": "r",
+   "ours_512": [
+    "re",
+    "f",
+    "er",
+    "r",
+    "er"
+   ]
+  },
+  {
+   "word": "success",
+   "letter": "s",
+   "ours_512": [
+    "s",
+    "u",
+    "c",
+    "ces",
+    "s"
+   ]
+  },
+  {
+   "word": "cheese",
+   "letter": "e",
+   "ours_512": [
+    "c",
+    "he",
+    "e",
+    "se"
+   ]
+  },
+  {
+   "word": "giraffe",
+   "letter": "f",
+   "ours_512": [
+    "g",
+    "i",
+    "ra",
+    "f",
+    "f",
+    "e"
+   ]
+  },
+  {
+   "word": "pepper",
+   "letter": "p",
+   "ours_512": [
+    "pe",
+    "pp",
+    "er"
+   ]
+  },
+  {
+   "word": "hippopotamus",
+   "letter": "p",
+   "ours_512": [
+    "h",
+    "i",
+    "pp",
+    "op",
+    "ot",
+    "am",
+    "u",
+    "s"
+   ]
+  },
+  {
+   "word": "onomatopoeia",
+   "letter": "o",
+   "ours_512": [
+    "on",
+    "om",
+    "at",
+    "op",
+    "o",
+    "e",
+    "i",
+    "a"
+   ]
+  },
+  {
+   "word": "abracadabra",
+   "letter": "a",
+   "ours_512": [
+    "ab",
+    "ra",
+    "c",
+    "a",
+    "d",
+    "ab",
+    "ra"
+   ]
+  },
+  {
+   "word": "peppermint",
+   "letter": "p",
+   "ours_512": [
+    "pe",
+    "pp",
+    "er",
+    "m",
+    "in",
+    "t"
+   ]
+  },
+  {
+   "word": "sleeveless",
+   "letter": "e",
+   "ours_512": [
+    "s",
+    "le",
+    "e",
+    "ve",
+    "le",
+    "s",
+    "s"
+   ]
+  },
+  {
+   "word": "successful",
+   "letter": "s",
+   "ours_512": [
+    "s",
+    "u",
+    "c",
+    "ces",
+    "s",
+    "f",
+    "ul"
+   ]
+  },
+  {
+   "word": "cucumber",
+   "letter": "c",
+   "ours_512": [
+    "c",
+    "u",
+    "c",
+    "u",
+    "mb",
+    "er"
+   ]
+  },
+  {
+   "word": "tattoo",
+   "letter": "t",
+   "ours_512": [
+    "t",
+    "at",
+    "t",
+    "o",
+    "o"
+   ]
+  },
+  {
+   "word": "letter",
+   "letter": "t",
+   "ours_512": [
+    "le",
+    "tter"
+   ]
+  },
+  {
+   "word": "apple",
+   "letter": "p",
+   "ours_512": [
+    "app",
+    "le"
+   ]
+  },
+  {
+   "word": "mammal",
+   "letter": "m",
+   "ours_512": [
+    "m",
+    "am",
+    "m",
+    "al"
+   ]
+  },
+  {
+   "word": "bubble",
+   "letter": "b",
+   "ours_512": [
+    "b",
+    "ub",
+    "b",
+    "le"
+   ]
+  },
+  {
+   "word": "puppy",
+   "letter": "p",
+   "ours_512": [
+    "p",
+    "u",
+    "pp",
+    "y"
+   ]
+  },
+  {
+   "word": "kayak",
+   "letter": "k",
+   "ours_512": [
+    "k",
+    "ay",
+    "a",
+    "k"
+   ]
+  },
+  {
+   "word": "engineer",
+   "letter": "e",
+   "ours_512": [
+    "en",
+    "g",
+    "in",
+    "e",
+    "er"
+   ]
+  },
+  {
+   "word": "independence",
+   "letter": "e",
+   "ours_512": [
+    "in",
+    "de",
+    "p",
+    "en",
+    "d",
+    "en",
+    "ce"
+   ]
+  },
+  {
+   "word": "programming",
+   "letter": "m",
+   "ours_512": [
+    "p",
+    "ro",
+    "g",
+    "ra",
+    "m",
+    "m",
+    "ing"
+   ]
+  },
+  {
+   "word": "table",
+   "letter": "b",
+   "ours_512": [
+    "t",
+    "able"
+   ]
+  },
+  {
+   "word": "garden",
+   "letter": "g",
+   "ours_512": [
+    "g",
+    "ar",
+    "d",
+    "en"
+   ]
+  },
+  {
+   "word": "window",
+   "letter": "w",
+   "ours_512": [
+    "w",
+    "in",
+    "d",
+    "ow"
+   ]
+  },
+  {
+   "word": "planet",
+   "letter": "l",
+   "ours_512": [
+    "p",
+    "l",
+    "an",
+    "et"
+   ]
+  },
+  {
+   "word": "orange",
+   "letter": "o",
+   "ours_512": [
+    "or",
+    "an",
+    "ge"
+   ]
+  },
+  {
+   "word": "silver",
+   "letter": "v",
+   "ours_512": [
+    "s",
+    "i",
+    "l",
+    "ver"
+   ]
+  },
+  {
+   "word": "monkey",
+   "letter": "k",
+   "ours_512": [
+    "m",
+    "on",
+    "key"
+   ]
+  },
+  {
+   "word": "jacket",
+   "letter": "j",
+   "ours_512": [
+    "j",
+    "a",
+    "c",
+    "k",
+    "et"
+   ]
+  },
+  {
+   "word": "market",
+   "letter": "m",
+   "ours_512": [
+    "m",
+    "ar",
+    "k",
+    "et"
+   ]
+  },
+  {
+   "word": "flower",
+   "letter": "f",
+   "ours_512": [
+    "f",
+    "l",
+    "ow",
+    "er"
+   ]
+  },
+  {
+   "word": "castle",
+   "letter": "c",
+   "ours_512": [
+    "c",
+    "a",
+    "st",
+    "le"
+   ]
+  },
+  {
+   "word": "bridge",
+   "letter": "d",
+   "ours_512": [
+    "b",
+    "r",
+    "i",
+    "d",
+    "ge"
+   ]
+  },
+  {
+   "word": "pencil",
+   "letter": "p",
+   "ours_512": [
+    "p",
+    "en",
+    "c",
+    "i",
+    "l"
+   ]
+  },
+  {
+   "word": "rocket",
+   "letter": "r",
+   "ours_512": [
+    "ro",
+    "c",
+    "k",
+    "et"
+   ]
+  },
+  {
+   "word": "guitar",
+   "letter": "g",
+   "ours_512": [
+    "g",
+    "u",
+    "it",
+    "ar"
+   ]
+  },
+  {
+   "word": "desert",
+   "letter": "s",
+   "ours_512": [
+    "d",
+    "es",
+    "er",
+    "t"
+   ]
+  },
+  {
+   "word": "camera",
+   "letter": "c",
+   "ours_512": [
+    "c",
+    "am",
+    "er",
+    "a"
+   ]
+  },
+  {
+   "word": "forest",
+   "letter": "f",
+   "ours_512": [
+    "f",
+    "o",
+    "re",
+    "st"
+   ]
+  },
+  {
+   "word": "island",
+   "letter": "i",
+   "ours_512": [
+    "is",
+    "l",
+    "and"
+   ]
+  },
+  {
+   "word": "yellow",
+   "letter": "w",
+   "ours_512": [
+    "y",
+    "e",
+    "ll",
+    "ow"
+   ]
+  }
+ ]
+}
