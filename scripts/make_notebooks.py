@@ -188,7 +188,7 @@ def take(paths, limit):
                 return "".join(out), size
     return "".join(out), size
 
-TEXT_SUFFIXES = {".txt", ".tokens", ".raw", ".text", ".csv", ".jsonl", ".json", ".parquet"}
+TEXT_SUFFIXES = {"", ".txt", ".tokens", ".raw", ".text", ".csv", ".jsonl", ".json", ".parquet"}  # "" = no extension
 
 def sample_text(paths, want=20_000):
     """Up to ``want`` non-blank characters from the first few files (skips blank lines/rows)."""
