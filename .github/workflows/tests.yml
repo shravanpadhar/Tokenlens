@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Check no third-party imports in bpe/ and api/
+        run: python scripts/check_stdlib_only.py
+      - name: Secret scan (tracked files)
+        run: |
+          if git grep -nE "gsk_[A-Za-z0-9]{10,}|AIza[0-9A-Za-z_-]{20,}"; then
+            echo "Possible API key committed"; exit 1
+          fi
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v

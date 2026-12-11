@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/corpus/
+*.jsonl
+.vercel/
+.ipynb_checkpoints/
