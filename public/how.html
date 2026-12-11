@@ -27,7 +27,7 @@
       <li><a href="/lab.html">Strawberry Lab</a></li>
       <li><a href="/how.html" aria-current="page">How it works</a></li>
       <li><a href="/findings.html">Findings</a></li>
-      <li><a href="https://github.com/shravanpadhar/bpe-from-scratch" rel="noopener">GitHub &#8599;</a></li>
+      <li><a href="https://github.com/shravanpadhar/Tokenlens" rel="noopener">GitHub &#8599;</a></li>
       </ul>
     </nav>
   </div>
@@ -81,7 +81,7 @@
   </section>
   <section class="card stack" style="margin-top:16px" aria-labelledby="code-h">
     <h2 id="code-h">The core loop</h2>
-    <p class="small muted">From <a href="https://github.com/shravanpadhar/bpe-from-scratch/blob/main/bpe/trainer_naive.py">bpe/trainer_naive.py</a>. The optimized trainer gives identical merges, but only updates the chunks that contain the merged pair and keeps a heap of pair counts.</p>
+    <p class="small muted">From <a href="https://github.com/shravanpadhar/Tokenlens/blob/main/bpe/trainer_naive.py">bpe/trainer_naive.py</a>. The optimized trainer gives identical merges, but only updates the chunks that contain the merged pair and keeps a heap of pair counts.</p>
 <pre class="code"><code>for step in range(num_merges):
     pairs = count_pairs(chunks)                      # weighted by chunk frequency
     if not pairs:
@@ -99,7 +99,7 @@
   <div class="inner">
     <span>Built by Shravan Padhar</span>
     <span>No libraries: pure Python tokenizer</span>
-    <a href="https://github.com/shravanpadhar/bpe-from-scratch" rel="noopener">Source on GitHub</a>
+    <a href="https://github.com/shravanpadhar/Tokenlens" rel="noopener">Source on GitHub</a>
     <a href="/findings.html">Findings</a>
   </div>
 </footer>

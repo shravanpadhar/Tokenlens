@@ -1,6 +1,6 @@
 # TokenLens: a byte-level BPE tokenizer built from scratch in pure Python
 
-[![tests](https://github.com/shravanpadhar/bpe-from-scratch/actions/workflows/tests.yml/badge.svg)](https://github.com/shravanpadhar/bpe-from-scratch/actions/workflows/tests.yml)
+[![tests](https://github.com/shravanpadhar/Tokenlens/actions/workflows/tests.yml/badge.svg)](https://github.com/shravanpadhar/Tokenlens/actions/workflows/tests.yml)
 [![live demo](https://img.shields.io/badge/live%20demo-tokenlens.vercel.app-4338CA)](https://tokenlens.vercel.app)
 ![dependencies](https://img.shields.io/badge/dependencies-0-15803D)
 ![python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue)
@@ -100,8 +100,8 @@ reach the model), a per-IP rate limit, a daily budget and a cache.
 ## Quick start
 
 ```bash
-git clone https://github.com/shravanpadhar/bpe-from-scratch.git
-cd bpe-from-scratch
+git clone https://github.com/shravanpadhar/Tokenlens.git
+cd Tokenlens
 python -m unittest discover -s tests -v          # ~5 s, no installs
 python -m bpe train --input data/sample_en.txt --vocab-size 512 --out tok.json
 python -m bpe encode --tok tok.json -v "strawberry"

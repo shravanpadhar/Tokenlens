@@ -18,7 +18,7 @@ for notebook 02, spread over more than one day if Groq's free quota runs out.
      setting allows only 8 output tokens, which a reasoning model can't fit into, so
      `groq_options()` in `api/_ai.py` would need a larger limit for that model.
    - `GROQ_MODEL_REASONING`: `openai/gpt-oss-20b` (the default) if it's still listed.
-4. **Recommended:** push the repo to GitHub first (`github.com/shravanpadhar/bpe-from-scratch`).
+4. **Recommended:** push the repo to GitHub first (`github.com/shravanpadhar/Tokenlens`).
    The notebooks `git clone` it. If the clone fails they fall back to a copy of the code embedded
    in the notebook, so this is optional for notebook 01. Notebook 02 does need the real tokenizer
    from GitHub (see step 2.1).

@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NB_DIR = ROOT / "notebooks"
-REPO_URL = "https://github.com/shravanpadhar/bpe-from-scratch.git"
+REPO_URL = "https://github.com/shravanpadhar/Tokenlens.git"
 
 
 def embedded_sources(include_ai: bool) -> dict[str, str]:
@@ -46,7 +46,7 @@ ON_KAGGLE = os.path.exists("/kaggle/working")
 OUT = Path(os.environ.get("OUT_DIR", "/kaggle/working" if ON_KAGGLE else "outputs"))
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "figures").mkdir(exist_ok=True)
-REPO = Path(os.environ.get("REPO_DIR", "bpe-from-scratch"))
+REPO = Path(os.environ.get("REPO_DIR", "Tokenlens"))
 
 if not (REPO / "bpe" / "__init__.py").exists():
     try:
@@ -76,7 +76,7 @@ print("bpe", bpe.__version__, "| output dir:", OUT.resolve())
 NB01_INTRO = """# TokenLens 01: train a byte-level BPE tokenizer and benchmark it
 
 **What:** train the pure-Python BPE tokenizer from
-[bpe-from-scratch](https://github.com/shravanpadhar/bpe-from-scratch) on a ~10 MB mix of
+[Tokenlens](https://github.com/shravanpadhar/Tokenlens) on a ~10 MB mix of
 English, Hindi and Python code, then measure it.
 
 **Why:** to put real numbers behind the project: the optimized trainer's speed-up over the naive
