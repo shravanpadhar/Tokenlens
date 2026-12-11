@@ -1,40 +1,100 @@
 {
  "generated": "2026-12-11",
- "placeholder": true,
+ "placeholder": false,
  "corpus": {
-  "en_bytes": 30000,
-  "hi_bytes": 4926,
-  "code_bytes": 43452,
+  "en_bytes": 7000038,
+  "hi_bytes": 2004389,
+  "code_bytes": 1004950,
   "sources": [
-   "data/sample_en.txt",
-   "data/sample_hi.txt",
-   "Python stdlib .py files (C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python310\\Lib)"
+   "datasets/lucalullo/wiki-text-103-raw-v1",
+   "datasets/disisbig/hindi-wikipedia-articles-172k",
+   "Python stdlib .py files (/usr/lib/python3.13)"
   ]
  },
  "training": {
-  "naive_seconds": 0.559,
-  "optimized_seconds": 0.068,
-  "speedup": 8.2,
-  "bench_merges": 100,
-  "bench_bytes": 20000,
-  "full_train_seconds": 0.2,
-  "vocab_size": 556,
-  "unique_chunks": 2166
+  "naive_seconds": 35.855,
+  "optimized_seconds": 1.697,
+  "speedup": 21.1,
+  "bench_merges": 500,
+  "bench_bytes": 1048576,
+  "full_train_seconds": 11.5,
+  "vocab_size": 8192,
+  "unique_chunks": 79914
  },
  "compression": [
   {
    "tokenizer": "ours-512",
-   "en": 1.9869,
-   "hi": 1.9294,
-   "code": 2.2963
+   "en": 1.9552,
+   "hi": 2.9819,
+   "code": 1.8842
+  },
+  {
+   "tokenizer": "ours-1024",
+   "en": 2.4442,
+   "hi": 3.9201,
+   "code": 2.3627
+  },
+  {
+   "tokenizer": "ours-2048",
+   "en": 2.9014,
+   "hi": 4.6273,
+   "code": 2.7365
+  },
+  {
+   "tokenizer": "ours-4096",
+   "en": 3.3169,
+   "hi": 5.4933,
+   "code": 3.0417
+  },
+  {
+   "tokenizer": "ours-8192",
+   "en": 3.7642,
+   "hi": 6.4904,
+   "code": 3.3573
+  },
+  {
+   "tokenizer": "gpt2",
+   "en": 4.511,
+   "hi": 1.687,
+   "code": 2.2813
+  },
+  {
+   "tokenizer": "cl100k",
+   "en": 4.4235,
+   "hi": 2.6111,
+   "code": 4.3809
+  },
+  {
+   "tokenizer": "o200k",
+   "en": 4.4563,
+   "hi": 7.7055,
+   "code": 4.3511
   }
  ],
  "token_tax": [
   {
-   "tokenizer": "ours-512",
-   "en_tpw": 2.9027,
-   "hi_tpw": 5.6667,
-   "code_tpw": 4.0235
+   "tokenizer": "ours-8192",
+   "en_tpw": 1.3993,
+   "hi_tpw": 2.1211,
+   "code_tpw": 2.722
+  },
+  {
+   "tokenizer": "gpt2",
+   "en_tpw": 1.1677,
+   "hi_tpw": 8.1605,
+   "code_tpw": 4.006
+  },
+  {
+   "tokenizer": "cl100k",
+   "en_tpw": 1.1908,
+   "hi_tpw": 5.2724,
+   "code_tpw": 2.0861
+  },
+  {
+   "tokenizer": "o200k",
+   "en_tpw": 1.182,
+   "hi_tpw": 1.7866,
+   "code_tpw": 2.1004
   }
  ],
  "roundtrip_exact": true,
@@ -44,673 +104,1109 @@
   "code": true,
   "edge_cases": true
  },
- "encode_kb_per_s": 918.4,
- "encode_kb_per_s_cold": 439.7,
+ "encode_kb_per_s": 2678.8,
+ "encode_kb_per_s_cold": 1205.5,
  "strawberry_splits": [
   {
    "word": "strawberry",
    "letter": "r",
-   "ours_512": [
+   "ours_4096": [
     "st",
-    "ra",
-    "w",
-    "b",
-    "er",
+    "raw",
+    "ber",
     "ry"
+   ],
+   "ours_8192": [
+    "st",
+    "raw",
+    "ber",
+    "ry"
+   ],
+   "o200k": [
+    "st",
+    "raw",
+    "berry"
    ]
   },
   {
    "word": "mississippi",
    "letter": "s",
-   "ours_512": [
+   "ours_4096": [
     "m",
-    "is",
-    "s",
-    "is",
-    "s",
-    "i",
-    "pp",
+    "iss",
+    "iss",
+    "ipp",
     "i"
+   ],
+   "ours_8192": [
+    "m",
+    "iss",
+    "iss",
+    "ipp",
+    "i"
+   ],
+   "o200k": [
+    "miss",
+    "issippi"
    ]
   },
   {
    "word": "bookkeeper",
    "letter": "e",
-   "ours_512": [
+   "ours_4096": [
     "b",
-    "o",
-    "ok",
+    "ook",
     "ke",
     "e",
-    "p",
-    "er"
+    "per"
+   ],
+   "ours_8192": [
+    "b",
+    "ook",
+    "ke",
+    "e",
+    "per"
+   ],
+   "o200k": [
+    "book",
+    "keeper"
    ]
   },
   {
    "word": "banana",
    "letter": "a",
-   "ours_512": [
+   "ours_4096": [
     "b",
     "an",
+    "ana"
+   ],
+   "ours_8192": [
+    "b",
     "an",
-    "a"
+    "ana"
+   ],
+   "o200k": [
+    "banana"
    ]
   },
   {
    "word": "raspberry",
    "letter": "r",
-   "ours_512": [
-    "r",
-    "as",
+   "ours_4096": [
+    "ras",
     "p",
-    "b",
-    "er",
+    "ber",
     "ry"
+   ],
+   "ours_8192": [
+    "ras",
+    "p",
+    "ber",
+    "ry"
+   ],
+   "o200k": [
+    "ras",
+    "p",
+    "berry"
    ]
   },
   {
    "word": "occurrence",
    "letter": "c",
-   "ours_512": [
-    "o",
-    "c",
+   "ours_4096": [
+    "oc",
     "c",
     "ur",
-    "re",
-    "n",
+    "ren",
     "ce"
+   ],
+   "ours_8192": [
+    "oc",
+    "c",
+    "ur",
+    "rence"
+   ],
+   "o200k": [
+    "occ",
+    "urrence"
    ]
   },
   {
    "word": "committee",
    "letter": "t",
-   "ours_512": [
-    "c",
-    "om",
+   "ours_4096": [
+    "com",
     "m",
-    "it",
-    "t",
-    "e",
-    "e"
+    "ittee"
+   ],
+   "ours_8192": [
+    "com",
+    "m",
+    "ittee"
+   ],
+   "o200k": [
+    "committee"
    ]
   },
   {
    "word": "assessment",
    "letter": "s",
-   "ours_512": [
-    "as",
-    "se",
-    "s",
-    "s",
+   "ours_4096": [
+    "ass",
+    "ess",
     "ment"
+   ],
+   "ours_8192": [
+    "ass",
+    "ess",
+    "ment"
+   ],
+   "o200k": [
+    "assessment"
    ]
   },
   {
    "word": "accommodate",
    "letter": "c",
-   "ours_512": [
-    "a",
-    "c",
-    "c",
-    "om",
-    "m",
-    "o",
-    "d",
-    "at",
-    "e"
+   "ours_4096": [
+    "ac",
+    "com",
+    "mod",
+    "ate"
+   ],
+   "ours_8192": [
+    "ac",
+    "com",
+    "mod",
+    "ate"
+   ],
+   "o200k": [
+    "ac",
+    "commod",
+    "ate"
    ]
   },
   {
    "word": "embarrassment",
    "letter": "s",
-   "ours_512": [
-    "em",
-    "b",
+   "ours_4096": [
+    "emb",
     "ar",
     "r",
     "ass",
     "ment"
+   ],
+   "ours_8192": [
+    "emb",
+    "ar",
+    "r",
+    "ass",
+    "ment"
+   ],
+   "o200k": [
+    "emb",
+    "arr",
+    "assment"
    ]
   },
   {
    "word": "possession",
    "letter": "s",
-   "ours_512": [
-    "p",
-    "o",
+   "ours_4096": [
+    "pos",
     "s",
-    "se",
-    "s",
-    "s",
-    "ion"
+    "ession"
+   ],
+   "ours_8192": [
+    "poss",
+    "ession"
+   ],
+   "o200k": [
+    "pos",
+    "session"
    ]
   },
   {
    "word": "millennium",
    "letter": "n",
-   "ours_512": [
+   "ours_4096": [
     "m",
-    "i",
-    "ll",
-    "en",
-    "n",
-    "i",
-    "u",
-    "m"
+    "ill",
+    "enn",
+    "ium"
+   ],
+   "ours_8192": [
+    "m",
+    "ill",
+    "enn",
+    "ium"
+   ],
+   "o200k": [
+    "mill",
+    "ennium"
    ]
   },
   {
    "word": "necessary",
    "letter": "s",
-   "ours_512": [
+   "ours_4096": [
     "n",
-    "e",
-    "ces",
-    "s",
-    "ar",
-    "y"
+    "ecess",
+    "ary"
+   ],
+   "ours_8192": [
+    "n",
+    "ecess",
+    "ary"
+   ],
+   "o200k": [
+    "necessary"
    ]
   },
   {
    "word": "address",
    "letter": "d",
-   "ours_512": [
-    "a",
-    "d",
-    "d",
-    "re",
-    "s",
-    "s"
+   "ours_4096": [
+    "add",
+    "ress"
+   ],
+   "ours_8192": [
+    "add",
+    "ress"
+   ],
+   "o200k": [
+    "address"
    ]
   },
   {
    "word": "coffee",
    "letter": "e",
-   "ours_512": [
+   "ours_4096": [
     "c",
-    "o",
-    "f",
-    "f",
+    "off",
     "e",
     "e"
+   ],
+   "ours_8192": [
+    "c",
+    "off",
+    "ee"
+   ],
+   "o200k": [
+    "coffee"
    ]
   },
   {
    "word": "balloon",
    "letter": "l",
-   "ours_512": [
-    "b",
-    "all",
-    "o",
-    "on"
+   "ours_4096": [
+    "ball",
+    "oon"
+   ],
+   "ours_8192": [
+    "ball",
+    "oon"
+   ],
+   "o200k": [
+    "ball",
+    "oon"
    ]
   },
   {
    "word": "parallel",
    "letter": "l",
-   "ours_512": [
-    "p",
-    "ar",
+   "ours_4096": [
+    "par",
     "al",
     "le",
     "l"
+   ],
+   "ours_8192": [
+    "par",
+    "alle",
+    "l"
+   ],
+   "o200k": [
+    "parallel"
    ]
   },
   {
    "word": "tomorrow",
    "letter": "r",
-   "ours_512": [
+   "ours_4096": [
     "t",
     "om",
     "or",
-    "r",
-    "ow"
+    "row"
+   ],
+   "ours_8192": [
+    "t",
+    "om",
+    "or",
+    "row"
+   ],
+   "o200k": [
+    "tom",
+    "orrow"
    ]
   },
   {
    "word": "referrer",
    "letter": "r",
-   "ours_512": [
+   "ours_4096": [
     "re",
-    "f",
-    "er",
+    "fer",
     "r",
     "er"
+   ],
+   "ours_8192": [
+    "re",
+    "fer",
+    "r",
+    "er"
+   ],
+   "o200k": [
+    "ref",
+    "errer"
    ]
   },
   {
    "word": "success",
    "letter": "s",
-   "ours_512": [
+   "ours_4096": [
     "s",
     "u",
-    "c",
-    "ces",
-    "s"
+    "ccess"
+   ],
+   "ours_8192": [
+    "s",
+    "uccess"
+   ],
+   "o200k": [
+    "success"
    ]
   },
   {
    "word": "cheese",
    "letter": "e",
-   "ours_512": [
-    "c",
-    "he",
-    "e",
-    "se"
+   "ours_4096": [
+    "che",
+    "ese"
+   ],
+   "ours_8192": [
+    "che",
+    "ese"
+   ],
+   "o200k": [
+    "che",
+    "ese"
    ]
   },
   {
    "word": "giraffe",
    "letter": "f",
-   "ours_512": [
+   "ours_4096": [
     "g",
-    "i",
-    "ra",
-    "f",
-    "f",
+    "ir",
+    "aff",
     "e"
+   ],
+   "ours_8192": [
+    "g",
+    "ir",
+    "aff",
+    "e"
+   ],
+   "o200k": [
+    "g",
+    "ira",
+    "ffe"
    ]
   },
   {
    "word": "pepper",
    "letter": "p",
-   "ours_512": [
+   "ours_4096": [
     "pe",
     "pp",
     "er"
+   ],
+   "ours_8192": [
+    "pe",
+    "pp",
+    "er"
+   ],
+   "o200k": [
+    "pep",
+    "per"
    ]
   },
   {
    "word": "hippopotamus",
    "letter": "p",
-   "ours_512": [
+   "ours_4096": [
     "h",
-    "i",
-    "pp",
+    "ipp",
     "op",
     "ot",
     "am",
-    "u",
-    "s"
+    "us"
+   ],
+   "ours_8192": [
+    "h",
+    "ipp",
+    "op",
+    "ot",
+    "am",
+    "us"
+   ],
+   "o200k": [
+    "hip",
+    "pop",
+    "ot",
+    "amus"
    ]
   },
   {
    "word": "onomatopoeia",
    "letter": "o",
-   "ours_512": [
-    "on",
-    "om",
+   "ours_4096": [
+    "onom",
     "at",
     "op",
     "o",
     "e",
-    "i",
-    "a"
+    "ia"
+   ],
+   "ours_8192": [
+    "onom",
+    "at",
+    "op",
+    "oe",
+    "ia"
+   ],
+   "o200k": [
+    "onom",
+    "at",
+    "op",
+    "oe",
+    "ia"
    ]
   },
   {
    "word": "abracadabra",
    "letter": "a",
-   "ours_512": [
+   "ours_4096": [
     "ab",
-    "ra",
-    "c",
-    "a",
-    "d",
+    "r",
+    "ac",
+    "ad",
     "ab",
     "ra"
+   ],
+   "ours_8192": [
+    "ab",
+    "r",
+    "ac",
+    "ad",
+    "ab",
+    "ra"
+   ],
+   "o200k": [
+    "abr",
+    "acad",
+    "abra"
    ]
   },
   {
    "word": "peppermint",
    "letter": "p",
-   "ours_512": [
+   "ours_4096": [
     "pe",
     "pp",
-    "er",
-    "m",
-    "in",
-    "t"
+    "erm",
+    "int"
+   ],
+   "ours_8192": [
+    "pe",
+    "pp",
+    "erm",
+    "int"
+   ],
+   "o200k": [
+    "pep",
+    "perm",
+    "int"
    ]
   },
   {
    "word": "sleeveless",
    "letter": "e",
-   "ours_512": [
+   "ours_4096": [
     "s",
     "le",
     "e",
-    "ve",
-    "le",
+    "vel",
+    "ess"
+   ],
+   "ours_8192": [
     "s",
-    "s"
+    "le",
+    "e",
+    "vel",
+    "ess"
+   ],
+   "o200k": [
+    "s",
+    "lee",
+    "veless"
    ]
   },
   {
    "word": "successful",
    "letter": "s",
-   "ours_512": [
+   "ours_4096": [
     "s",
     "u",
-    "c",
-    "ces",
+    "ccess",
+    "ful"
+   ],
+   "ours_8192": [
     "s",
-    "f",
-    "ul"
+    "uccess",
+    "ful"
+   ],
+   "o200k": [
+    "successful"
    ]
   },
   {
    "word": "cucumber",
    "letter": "c",
-   "ours_512": [
+   "ours_4096": [
     "c",
-    "u",
+    "uc",
+    "um",
+    "ber"
+   ],
+   "ours_8192": [
     "c",
-    "u",
-    "mb",
-    "er"
+    "uc",
+    "umber"
+   ],
+   "o200k": [
+    "c",
+    "ucumber"
    ]
   },
   {
    "word": "tattoo",
    "letter": "t",
-   "ours_512": [
+   "ours_4096": [
     "t",
-    "at",
-    "t",
+    "att",
     "o",
     "o"
+   ],
+   "ours_8192": [
+    "t",
+    "att",
+    "oo"
+   ],
+   "o200k": [
+    "tat",
+    "too"
    ]
   },
   {
    "word": "letter",
    "letter": "t",
-   "ours_512": [
-    "le",
-    "tter"
+   "ours_4096": [
+    "let",
+    "ter"
+   ],
+   "ours_8192": [
+    "let",
+    "ter"
+   ],
+   "o200k": [
+    "letter"
    ]
   },
   {
    "word": "apple",
    "letter": "p",
-   "ours_512": [
+   "ours_4096": [
     "app",
     "le"
+   ],
+   "ours_8192": [
+    "app",
+    "le"
+   ],
+   "o200k": [
+    "apple"
    ]
   },
   {
    "word": "mammal",
    "letter": "m",
-   "ours_512": [
+   "ours_4096": [
     "m",
     "am",
     "m",
+    "al"
+   ],
+   "ours_8192": [
+    "m",
+    "am",
+    "m",
+    "al"
+   ],
+   "o200k": [
+    "m",
+    "amm",
     "al"
    ]
   },
   {
    "word": "bubble",
    "letter": "b",
-   "ours_512": [
+   "ours_4096": [
     "b",
     "ub",
+    "ble"
+   ],
+   "ours_8192": [
     "b",
-    "le"
+    "ub",
+    "ble"
+   ],
+   "o200k": [
+    "bubble"
    ]
   },
   {
    "word": "puppy",
    "letter": "p",
-   "ours_512": [
+   "ours_4096": [
     "p",
-    "u",
-    "pp",
+    "up",
+    "p",
     "y"
+   ],
+   "ours_8192": [
+    "p",
+    "up",
+    "py"
+   ],
+   "o200k": [
+    "pu",
+    "ppy"
    ]
   },
   {
    "word": "kayak",
    "letter": "k",
-   "ours_512": [
+   "ours_4096": [
     "k",
     "ay",
-    "a",
-    "k"
+    "ak"
+   ],
+   "ours_8192": [
+    "k",
+    "ay",
+    "ak"
+   ],
+   "o200k": [
+    "kay",
+    "ak"
    ]
   },
   {
    "word": "engineer",
    "letter": "e",
-   "ours_512": [
-    "en",
-    "g",
-    "in",
-    "e",
+   "ours_4096": [
+    "eng",
+    "ine",
+    "er"
+   ],
+   "ours_8192": [
+    "eng",
+    "ine",
+    "er"
+   ],
+   "o200k": [
+    "engine",
     "er"
    ]
   },
   {
    "word": "independence",
    "letter": "e",
-   "ours_512": [
-    "in",
-    "de",
-    "p",
-    "en",
-    "d",
-    "en",
-    "ce"
+   "ours_4096": [
+    "ind",
+    "epend",
+    "ence"
+   ],
+   "ours_8192": [
+    "ind",
+    "epend",
+    "ence"
+   ],
+   "o200k": [
+    "ind",
+    "epend",
+    "ence"
    ]
   },
   {
    "word": "programming",
    "letter": "m",
-   "ours_512": [
-    "p",
-    "ro",
+   "ours_4096": [
+    "pro",
     "g",
-    "ra",
-    "m",
-    "m",
-    "ing"
+    "ram",
+    "ming"
+   ],
+   "ours_8192": [
+    "pro",
+    "g",
+    "ram",
+    "ming"
+   ],
+   "o200k": [
+    "program",
+    "ming"
    ]
   },
   {
    "word": "table",
    "letter": "b",
-   "ours_512": [
+   "ours_4096": [
     "t",
     "able"
+   ],
+   "ours_8192": [
+    "t",
+    "able"
+   ],
+   "o200k": [
+    "table"
    ]
   },
   {
    "word": "garden",
    "letter": "g",
-   "ours_512": [
+   "ours_4096": [
     "g",
-    "ar",
-    "d",
+    "ard",
     "en"
+   ],
+   "ours_8192": [
+    "g",
+    "ard",
+    "en"
+   ],
+   "o200k": [
+    "garden"
    ]
   },
   {
    "word": "window",
    "letter": "w",
-   "ours_512": [
+   "ours_4096": [
     "w",
-    "in",
-    "d",
+    "ind",
     "ow"
+   ],
+   "ours_8192": [
+    "w",
+    "ind",
+    "ow"
+   ],
+   "o200k": [
+    "window"
    ]
   },
   {
    "word": "planet",
    "letter": "l",
-   "ours_512": [
-    "p",
-    "l",
+   "ours_4096": [
+    "pl",
     "an",
     "et"
+   ],
+   "ours_8192": [
+    "pl",
+    "an",
+    "et"
+   ],
+   "o200k": [
+    "planet"
    ]
   },
   {
    "word": "orange",
    "letter": "o",
-   "ours_512": [
+   "ours_4096": [
     "or",
-    "an",
-    "ge"
+    "ange"
+   ],
+   "ours_8192": [
+    "or",
+    "ange"
+   ],
+   "o200k": [
+    "orange"
    ]
   },
   {
    "word": "silver",
    "letter": "v",
-   "ours_512": [
+   "ours_4096": [
     "s",
-    "i",
-    "l",
+    "il",
     "ver"
+   ],
+   "ours_8192": [
+    "s",
+    "il",
+    "ver"
+   ],
+   "o200k": [
+    "silver"
    ]
   },
   {
    "word": "monkey",
    "letter": "k",
-   "ours_512": [
-    "m",
-    "on",
+   "ours_4096": [
+    "mon",
+    "key"
+   ],
+   "ours_8192": [
+    "mon",
+    "key"
+   ],
+   "o200k": [
+    "mon",
     "key"
    ]
   },
   {
    "word": "jacket",
    "letter": "j",
-   "ours_512": [
+   "ours_4096": [
     "j",
-    "a",
-    "c",
-    "k",
+    "ack",
     "et"
+   ],
+   "ours_8192": [
+    "j",
+    "ack",
+    "et"
+   ],
+   "o200k": [
+    "j",
+    "acket"
    ]
   },
   {
    "word": "market",
    "letter": "m",
-   "ours_512": [
+   "ours_4096": [
     "m",
-    "ar",
-    "k",
+    "ark",
     "et"
+   ],
+   "ours_8192": [
+    "mark",
+    "et"
+   ],
+   "o200k": [
+    "market"
    ]
   },
   {
    "word": "flower",
    "letter": "f",
-   "ours_512": [
+   "ours_4096": [
     "f",
-    "l",
-    "ow",
+    "low",
     "er"
+   ],
+   "ours_8192": [
+    "flow",
+    "er"
+   ],
+   "o200k": [
+    "flower"
    ]
   },
   {
    "word": "castle",
    "letter": "c",
-   "ours_512": [
-    "c",
-    "a",
-    "st",
+   "ours_4096": [
+    "cast",
     "le"
+   ],
+   "ours_8192": [
+    "cast",
+    "le"
+   ],
+   "o200k": [
+    "castle"
    ]
   },
   {
    "word": "bridge",
    "letter": "d",
-   "ours_512": [
-    "b",
-    "r",
-    "i",
-    "d",
-    "ge"
+   "ours_4096": [
+    "br",
+    "idge"
+   ],
+   "ours_8192": [
+    "br",
+    "idge"
+   ],
+   "o200k": [
+    "bridge"
    ]
   },
   {
    "word": "pencil",
    "letter": "p",
-   "ours_512": [
+   "ours_4096": [
     "p",
-    "en",
-    "c",
-    "i",
-    "l"
+    "enc",
+    "il"
+   ],
+   "ours_8192": [
+    "p",
+    "enc",
+    "il"
+   ],
+   "o200k": [
+    "p",
+    "encil"
    ]
   },
   {
    "word": "rocket",
    "letter": "r",
-   "ours_512": [
+   "ours_4096": [
     "ro",
-    "c",
-    "k",
+    "ck",
     "et"
+   ],
+   "ours_8192": [
+    "ro",
+    "ck",
+    "et"
+   ],
+   "o200k": [
+    "rocket"
    ]
   },
   {
    "word": "guitar",
    "letter": "g",
-   "ours_512": [
+   "ours_4096": [
     "g",
     "u",
-    "it",
-    "ar"
+    "itar"
+   ],
+   "ours_8192": [
+    "gu",
+    "itar"
+   ],
+   "o200k": [
+    "g",
+    "uitar"
    ]
   },
   {
    "word": "desert",
    "letter": "s",
-   "ours_512": [
+   "ours_4096": [
     "d",
     "es",
-    "er",
-    "t"
+    "ert"
+   ],
+   "ours_8192": [
+    "d",
+    "es",
+    "ert"
+   ],
+   "o200k": [
+    "des",
+    "ert"
    ]
   },
   {
    "word": "camera",
    "letter": "c",
-   "ours_512": [
+   "ours_4096": [
     "c",
     "am",
     "er",
     "a"
+   ],
+   "ours_8192": [
+    "c",
+    "amer",
+    "a"
+   ],
+   "o200k": [
+    "camera"
    ]
   },
   {
    "word": "forest",
    "letter": "f",
-   "ours_512": [
-    "f",
-    "o",
-    "re",
+   "ours_4096": [
+    "fore",
     "st"
+   ],
+   "ours_8192": [
+    "fore",
+    "st"
+   ],
+   "o200k": [
+    "forest"
    ]
   },
   {
    "word": "island",
    "letter": "i",
-   "ours_512": [
+   "ours_4096": [
     "is",
-    "l",
-    "and"
+    "land"
+   ],
+   "ours_8192": [
+    "is",
+    "land"
+   ],
+   "o200k": [
+    "is",
+    "land"
    ]
   },
   {
    "word": "yellow",
    "letter": "w",
-   "ours_512": [
+   "ours_4096": [
     "y",
-    "e",
-    "ll",
+    "ell",
     "ow"
+   ],
+   "ours_8192": [
+    "y",
+    "ellow"
+   ],
+   "o200k": [
+    "yellow"
    ]
   }
  ]

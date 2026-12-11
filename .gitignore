@@ -6,3 +6,7 @@ data/corpus/
 *.jsonl
 .vercel/
 .ipynb_checkpoints/
+
+# Kaggle download bundles (contents are copied into artifacts/, public/, docs/)
+outputs.zip
+docs/outputs.zip

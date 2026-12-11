@@ -16,6 +16,17 @@
 ## Results at a glance
 
 <!-- results:start -->
+| Metric | Result |
+|---|---|
+| Optimized vs naive trainer (500 merges, 1,024 KB) | **x21.1**, identical merges |
+| Compression at 8,192 tokens (bytes/token, EN / HI / code) | 3.76 / 6.49 / 3.36 |
+| Hindi token tax (tokens per word vs English) | 1.5x (o200k: 1.5x) |
+| Round trip on held-out EN / HI / code / edge cases | 100% exact |
+| Encode throughput (pure Python, warm cache) | 2,679 KB/s |
+| Letter counting, small model: plain word -> spelled out _(simulated, pending)_ | 47% -> 88% |
+| Letter counting, reasoning model: plain word -> spelled out _(simulated, pending)_ | 70% -> 100% |
+
+> **Results pending:** the letter-counting rows come from a simulated model (dry run) until notebook 02 runs against a real LLM.
 <!-- results:end -->
 
 Full write-up with tables and figures: [docs/RESULTS.md](docs/RESULTS.md).

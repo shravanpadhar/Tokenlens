@@ -174,7 +174,9 @@ function drawCompression() {
     text += ` Going from ${labels[0]} to ${labels[labels.length - 1]} tokens improves compression ${fmt(last[source] / ours[0][source], 1)}x.`;
   }
   setTakeaway(id, text);
-  setLegend(id, [{ label: "ours", color: t.s1 }, ...refs.map((r) => ({ label: r.tokenizer, color: t.ref, dash: true }))]);
+  // Reference lines can overlap (e.g. all near 4.5 on English), so the legend carries each value.
+  setLegend(id, [{ label: "ours", color: t.s1 },
+    ...refs.map((r) => ({ label: `${r.tokenizer} ${fmt(r[source], 2)}`, color: t.ref, dash: true }))]);
   const opts = baseOptions(t, { yTitle: "bytes per token (higher is better)" });
   opts.scales.x.title = { display: true, text: "our vocabulary size", color: t.muted };
   draw(id, { type: "line", data: { labels, datasets }, options: opts });
@@ -314,7 +316,8 @@ function tiles() {
   if (L) {
     const sd = cond("small", "direct");
     const ss = cond("small", "spelled");
-    if (sd && ss) add(`${pct(sd.accuracy)} → ${pct(ss.accuracy)}`, "small model accuracy: plain → spelled out");
+    const sim = L.placeholder || L.dry_run ? " (simulated, pending)" : "";
+    if (sd && ss) add(`${pct(sd.accuracy)} → ${pct(ss.accuracy)}`, `small model accuracy: plain → spelled out${sim}`);
   }
 }
 
