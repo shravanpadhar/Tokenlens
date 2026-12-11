@@ -48,17 +48,21 @@ OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "figures").mkdir(exist_ok=True)
 REPO = Path(os.environ.get("REPO_DIR", "bpe-from-scratch"))
 
-if not (REPO / "bpe").exists():
+if not (REPO / "bpe" / "__init__.py").exists():
     try:
         subprocess.run(["git", "clone", "--depth", "1", "{REPO_URL}", str(REPO)],
                        check=True, capture_output=True, timeout=120)
         print("Cloned", "{REPO_URL}")
-    except Exception as exc:  # no internet / no git: write the embedded copy
-        print("git clone failed (", type(exc).__name__, "); using the embedded copy of the code")
-        EMBEDDED = json.loads({files!r})
-        for rel, src in EMBEDDED.items():
-            path = REPO / rel
-            path.parent.mkdir(parents=True, exist_ok=True)
+    except Exception as exc:  # no internet / no git
+        print("git clone failed (", type(exc).__name__, ")")
+if not (REPO / "bpe" / "__init__.py").exists():
+    # The clone failed, or the GitHub repo is empty / not pushed yet: write the embedded copy.
+    print("Using the copy of the code embedded in this notebook")
+    EMBEDDED = json.loads({files!r})
+    for rel, src in EMBEDDED.items():
+        path = REPO / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
             path.write_text(src, encoding="utf-8")
 
 sys.path.insert(0, str(REPO))
