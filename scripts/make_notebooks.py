@@ -111,6 +111,10 @@ except ImportError:
 
 NB01_CONFIG = '''# Configuration. SMALL=1 is the local smoke test (tiny corpus, 300 merges).
 SMALL = os.environ.get("SMALL", "0") == "1"
+# Optional: force which attached dataset is which (the folder name under /kaggle/input).
+# Leave as "" to auto-detect by script (Devanagari -> Hindi, otherwise English).
+EN_DIR = ""   # e.g. "wiki-text-103-raw-v1"
+HI_DIR = ""   # e.g. "hindi-wikipedia-articles-172k"
 TARGET = {"en": 7_000_000, "hi": 2_000_000, "code": 1_000_000}
 VOCAB_SIZE = 8192
 BENCH_BYTES, BENCH_MERGES = 1_048_576, 500
@@ -145,10 +149,11 @@ def iter_texts(path):
             csv.field_size_limit(10**8)
             with open(path, encoding="utf-8", errors="ignore", newline="") as fh:
                 for row in csv.DictReader(fh):
-                    for key in ("text", "content", "article", "body", "sentence"):
-                        if row.get(key):
-                            yield row[key] + "\\n"
-                            break
+                    known = [row.get(k) for k in ("text", "content", "article", "body", "sentence") if row.get(k)]
+                    # unknown column names: take the longest field in the row
+                    value = known[0] if known else max((v or "" for v in row.values()), key=len, default="")
+                    if value:
+                        yield value + "\\n"
         elif suffix in (".jsonl", ".json"):
             with open(path, encoding="utf-8", errors="ignore") as fh:
                 for line in fh:
@@ -165,6 +170,8 @@ def iter_texts(path):
             import pandas as pd
             df = pd.read_parquet(path)
             col = next((c for c in ("text", "content", "article") if c in df.columns), None)
+            if col is None:  # fall back to the first text column
+                col = next((c for c in df.columns if df[c].dtype == object), None)
             if col:
                 for t in df[col].astype(str):
                     yield t + "\\n"
@@ -181,15 +188,44 @@ def take(paths, limit):
                 return "".join(out), size
     return "".join(out), size
 
+TEXT_SUFFIXES = {".txt", ".tokens", ".raw", ".text", ".csv", ".jsonl", ".json", ".parquet"}
+
+def sample_text(paths, want=20_000):
+    """Up to ``want`` non-blank characters from the first few files (skips blank lines/rows)."""
+    out, n = [], 0
+    for path in paths[:20]:
+        for piece in iter_texts(path):
+            if piece.strip():
+                out.append(piece); n += len(piece)
+            if n >= want:
+                return "".join(out)
+    return "".join(out)
+
+def dataset_key(path):
+    parts = path.relative_to("/kaggle/input").parts
+    return "/".join(parts[:3]) if parts[0] in ("datasets", "competitions", "models") else parts[0]
+
 def discover_inputs():
-    found = {"en": [], "hi": []}
+    """Group attached files by dataset, then label each dataset English or Hindi by its script."""
+    groups = {}
     for path in sorted(Path("/kaggle/input").rglob("*")) if ON_KAGGLE else []:
-        if not path.is_file() or path.stat().st_size < 10_000:
-            continue
-        head = next(iter_texts(path), "")[:20_000]
-        if not head.strip():
-            continue
-        found["hi" if devanagari_ratio(head) > 0.5 else "en"].append(path)
+        if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES and path.name != "results.jsonl":
+            groups.setdefault(dataset_key(path), []).append(path)
+    found = {"en": [], "hi": []}
+    for key, paths in groups.items():
+        if EN_DIR and key.startswith(EN_DIR):
+            lang = "en"
+        elif HI_DIR and key.startswith(HI_DIR):
+            lang = "hi"
+        else:
+            head = sample_text(paths)
+            if not head.strip():
+                print("  no text found in", key); continue
+            lang = "hi" if devanagari_ratio(head) > 0.5 else "en"
+        # prefer training files first (e.g. train.parquet before test.parquet)
+        paths.sort(key=lambda p: (0 if "train" in str(p).lower() else 1, str(p)))
+        found[lang].extend(paths)
+        print(f"  {key}: {len(paths)} file(s) -> {lang}")
     return found
 
 sources = {}
@@ -200,17 +236,15 @@ if SMALL:
     en_text = (en_text * 3)[: TARGET["en"]]
 else:
     found = discover_inputs()
-    print("English candidates:", [str(p) for p in found["en"][:5]])
-    print("Hindi candidates:  ", [str(p) for p in found["hi"][:5]])
     en_text, n = take(found["en"], TARGET["en"])
-    sources["en"] = ", ".join(sorted({p.parts[3] for p in found["en"]})) or "none"
+    sources["en"] = ", ".join(sorted({dataset_key(p) for p in found["en"]})) or "none"
     if n < 100_000:
         url = "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
         print("No English dataset attached: downloading TinyShakespeare")
         en_text = urllib.request.urlopen(url, timeout=60).read().decode("utf-8")
         sources["en"] = "TinyShakespeare (karpathy/char-rnn)"
     hi_text, n = take(found["hi"], TARGET["hi"])
-    sources["hi"] = ", ".join(sorted({p.parts[3] for p in found["hi"]})) or "none"
+    sources["hi"] = ", ".join(sorted({dataset_key(p) for p in found["hi"]})) or "none"
     if n < 50_000:
         print("WARNING: no Hindi dataset attached; using the small committed sample (results will be weak)")
         hi_text = (REPO / "data" / "sample_hi.txt").read_text(encoding="utf-8")
