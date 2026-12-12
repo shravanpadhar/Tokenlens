@@ -475,7 +475,7 @@ narrower: *does accuracy depend on whether the model gets to see letters (spelle
 own reasoning) or only multi-letter tokens?*
 
 **How to run on Kaggle:**
-1. Settings: **Internet ON**. Add-ons -> Secrets: add `GROQ_API_KEY`, `GROQ_MODEL_SMALL`
+1. Settings: **Internet ON**. Add-ons -> Secrets: add `GROQ_API_KEY` (or `TOKENLENS_GROQ_API_KEY`, which wins if both exist), `GROQ_MODEL_SMALL`
    (e.g. a small Llama model listed on console.groq.com/docs/models) and optionally
    `GROQ_MODEL_REASONING` (default `openai/gpt-oss-20b`). Tick them for this notebook.
 2. Run All. Calls are paced at one per 2.5 s (under 30 requests/minute). Results are appended to
@@ -502,6 +502,14 @@ if ON_KAGGLE and not DRY_RUN:
             value = None
         if value:
             os.environ[name] = value
+    # A key saved only for this project wins over an account-wide GROQ_API_KEY.
+    try:
+        own_key = secrets.get_secret("TOKENLENS_GROQ_API_KEY")
+    except Exception:
+        own_key = None
+    if own_key:
+        os.environ["GROQ_API_KEY"] = own_key
+        print("Using the TOKENLENS_GROQ_API_KEY secret")
 MODELS = {role: _ai.model_for(role, "groq") for role in _ai.ROLES}
 if DRY_RUN:
     MODELS = {"small": "fake-small", "reasoning": "fake-reasoning"}
