@@ -151,6 +151,18 @@ class FallbackTest(unittest.TestCase):
             self.assertNotIn("test-", req.full_url)
         self.assertEqual(seen[1].get_header("X-goog-api-key"), "test-gemini-key")
 
+    def test_custom_user_agent(self) -> None:
+        # Groq's front-end answers 403 to the default "Python-urllib" agent.
+        seen = []
+
+        def fake(req, timeout=None):
+            seen.append(req)
+            return gemini_ok("3")
+
+        self.ask(fake)
+        agent = seen[0].get_header("User-agent")
+        self.assertTrue(agent and agent.startswith("tokenlens/"))
+
 
 class CacheBudgetTest(unittest.TestCase):
     def test_lru(self) -> None:

@@ -50,11 +50,13 @@ class AIUnavailable(Exception):
 class ProviderError(Exception):
     """One provider call failed. ``status`` is the HTTP status or a short reason."""
 
-    def __init__(self, provider: str, status: Any, retry_after: float | None = None) -> None:
-        super().__init__(f"{provider} failed: {status}")
+    def __init__(self, provider: str, status: Any, retry_after: float | None = None,
+                 detail: str = "") -> None:
+        super().__init__(f"{provider} failed: {status}" + (f" ({detail})" if detail else ""))
         self.provider = provider
         self.status = status
         self.retry_after = retry_after
+        self.detail = detail  # short start of the error body; never contains our key
 
 
 # ---------------------------------------------------------------- prompts
@@ -132,10 +134,16 @@ def configured() -> dict[str, bool]:
 
 
 # ------------------------------------------------------------- HTTP
+# Python's default "Python-urllib/3.x" User-Agent is blocked by some API front-ends
+# (Groq answers 403 to it), so every request names this client explicitly.
+USER_AGENT = "tokenlens/1.0 (+https://github.com/shravanpadhar/Tokenlens)"
+
+
 def _post_json(url: str, payload: dict, headers: dict[str, str], provider: str) -> dict:
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
-        url, data=data, method="POST", headers={"Content-Type": "application/json", **headers}
+        url, data=data, method="POST", headers={"Content-Type": "application/json", "Accept": "application/json",
+                 "User-Agent": USER_AGENT, **headers}
     )
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
@@ -146,7 +154,11 @@ def _post_json(url: str, payload: dict, headers: dict[str, str], provider: str) 
             retry_s = float(retry) if retry else None
         except ValueError:
             retry_s = None
-        raise ProviderError(provider, exc.code, retry_s) from None
+        try:
+            detail = " ".join(exc.read(300).decode("utf-8", "replace").split())[:200]
+        except Exception:
+            detail = ""
+        raise ProviderError(provider, exc.code, retry_s, detail) from None
     except (socket.timeout, TimeoutError):
         raise ProviderError(provider, "timeout") from None
     except urllib.error.URLError as exc:

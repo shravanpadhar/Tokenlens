@@ -550,13 +550,14 @@ print(f"{len(done)} calls already done")
 
 todo = [(w, role, mode) for w in words for role in _ai.ROLES for mode in _ai.MODES
         if _ai.cache_key(w["word"], w["letter"], mode, role) not in done]
-consecutive_429 = 0
+consecutive_429 = consecutive_errors = 0
 with open(RESULTS, "a", encoding="utf-8") as fh:
     for i, (w, role, mode) in enumerate(todo):
         word, letter = w["word"], w["letter"]
         try:
             reply = ask(word, letter, mode, role)
             consecutive_429 = 0
+            consecutive_errors = 0
         except _ai.ProviderError as exc:
             if exc.status == 429:
                 consecutive_429 += 1
@@ -566,6 +567,13 @@ with open(RESULTS, "a", encoding="utf-8") as fh:
                 time.sleep(exc.retry_after or 30)
                 continue
             print("error", exc.status, "on", word, mode, role, "- will retry next run")
+            if exc.detail:
+                print("   ", exc.detail)
+            consecutive_errors += 1
+            if consecutive_errors >= 5:
+                print("Stopping: 5 failures in a row, so it's the setup, not one word.",
+                      "Check the key, the model IDs and the error text above.")
+                break
             time.sleep(PACE_S)
             continue
         answer = _ai.parse_int(reply)
